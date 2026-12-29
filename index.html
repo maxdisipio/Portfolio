@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max Disipio | Creative Designer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%2321211f%22%2F%3E%3Cpath%20d%3D%22M8%2044V20h4l9%2013%209-13h4v24h-5V28l-8%2012-8-12v16zm30%200V20h7c8%200%2013%205%2013%2012s-5%2012-13%2012zm5-5h2c5%200%208-3%208-7s-3-7-8-7h-2z%22%20fill%3D%22%23f4f3ef%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    * {
+      box-sizing:border-box
+    }
+    :root {
+      --media-radius:12px;
+      --media-zoom:1.05;
+      --media-duration:450ms;
+      --regular:400;
+      --medium:500;
+      --semibold:600;
+      --bold:700;
+      --extra-bold:800;
+      --page-title:clamp(2rem,4.5vw,3.75rem);
+      --section-title:clamp(1.5rem,3vw,2.25rem);
+      --card-title:clamp(1.25rem,2vw,1.625rem);
+      --lead:clamp(1rem,1.6vw,1.25rem);
+      --copy:clamp(1rem,1.25vw,1.125rem);
+    }
+    body {
+      margin:0;
+      background:#f4f3ef;
+      color:#21211f;
+      font-family:PortfolioFont,Arial,sans-serif;
+      font-size:var(--copy);
+      font-weight:var(--regular);
+      line-height:1.5;
+      hyphens:none;
+      word-break:normal;
+      overflow-wrap:normal
+    }
+    a {
+      color:inherit;
+      text-underline-offset:5px
+    }
+    a:hover {
+      color:#5d4bd0
+    }
+    :focus-visible {
+      outline:2px solid #5d4bd0;
+      outline-offset:4px
+    }
+    body > header { color:black }
+    header div,main {
+      width:min(1200px,calc(100% - 64px));
+      margin:auto
+    }
+    header div,.bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap
+    }
+    header div {
+      padding:20px 0
+    }
+    nav {
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap
+    }
+    .masthead,nav a,.card {
+      text-decoration:none
+    }
+    [aria-current] {
+      text-decoration:underline
+    }
+    h1,h2,h3,p {
+      margin:0
+    }
+    button,input,select,textarea { font:inherit }
+    h1,h2,h3,button.action[aria-pressed="true"] {
+      font-weight:var(--bold)
+    }
+    nav a { font-weight:var(--semibold) }
+    h1,h2,h3 { letter-spacing:-.015em; line-height:1.2; text-wrap:balance }
+    h1 { font-size:var(--page-title) }
+    h2 { font-size:var(--section-title) }
+    h3 { font-size:var(--card-title) }
+    p {
+      max-width:52ch;
+      color:#53524c
+    }
+    .eyebrow {
+      font-size:.875rem;
+      text-transform:uppercase;
+      letter-spacing:.11em
+    }
+    main.section-page { padding-top:clamp(32px,4vw,64px) }
+    .intro {
+      padding:clamp(45px,7vw,100px) 0 42px;
+      display:grid;
+      gap:14px
+    }
+    .section {
+      border-top:1px solid #aaa8a0;
+      padding:26px 0 52px
+    }
+    .bar {
+      margin-bottom:20px
+    }
+    .feature,.pair {
+      display:grid;
+      grid-template-columns:2fr 1fr
+    }
+    .feature {
+      border:1px solid #96948a
+    }
+    .feature .copy {
+      display:grid;
+      align-content:center;
+      gap:14px;
+      padding:clamp(18px,4vw,48px)
+    }
+    .pair {
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:16px
+    }
+    .box {
+      display:grid;
+      place-items:center;
+      aspect-ratio:var(--ratio,16/9);
+      position:relative;
+      background:var(--fill,#e2e0d9);
+      border:1px solid #96948a;
+      background-image:linear-gradient(to top right,transparent 49.8%,#aaa8a0 50%,transparent 50.2%),linear-gradient(to bottom right,transparent 49.8%,#aaa8a0 50%,transparent 50.2%)
+    }
+    .feature .box {
+      border:0
+    }
+    .box span {
+      background:#f4f3ef;
+      border:1px solid #96948a;
+      padding:5px 10px;
+      text-align:center
+    }
+    .pair h3 {
+      margin-top:10px
+    }
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px
+    }
+    .gallery button,
+    .screenshots button {
+      padding:0;
+      text-align:left;
+      border:0;
+      background:none;
+      color:inherit;
+      cursor:pointer;
+      font:inherit
+    }
+    .gallery button span.label {
+      display:block;
+      margin-top:5px
+    }
+    .tracks {
+      list-style:none;
+      padding:0;
+      margin:0
+    }
+    .tracks li {
+      border:1px solid #aaa8a0;
+      border-bottom:0;
+      padding:12px 16px;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center
+    }
+    .tracks li:last-child {
+      border-bottom:1px solid #aaa8a0
+    }
+    button.action {
+      font:inherit;
+      background:transparent;
+      border:1px solid #777;
+      padding:6px 12px;
+      cursor:pointer;
+      color:inherit
+    }
+    .player {
+      border:1px solid #aaa8a0;
+      padding:20px;
+      margin-top:18px;
+      display:grid;
+      gap:10px
+    }
+    .player progress {
+      width:100%;
+      accent-color:#5d4bd0
+    }
+    .details {
+      margin-top:20px
+    }
+    .details p {
+      margin-block:10px
+    }
+    .chips {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:16px
+    }
+    .chips button[aria-pressed=true] {
+      background:#21211f;
+      color:#fff
+    }
+    html:has(#photo-viewer[open]) { overflow: hidden; }
+
+    #photo-viewer {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+    }
+
+    #photo-viewer::backdrop { background: rgb(0 0 0 / 88%); }
+
+
+
+    .box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #enlarged-photo {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100vw;
+      max-height: 100dvh;
+      object-fit: contain;
+    }
+
+    #photo-viewer button:not([hidden]) {
+      display: grid;
+      place-items: center;
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 75%);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .viewer-close {
+      top: max(8px, env(safe-area-inset-top));
+      right: 8px;
+      font-size:32px; line-height:1;
+    }
+
+    .viewer-arrow {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .viewer-arrow::before {
+      content: '';
+      width: 11px;
+      height: 18px;
+      background: currentColor;
+      clip-path: polygon(0 13%, 20% 0, 100% 50%, 20% 100%, 0 87%, 60% 50%);
+    }
+
+    .viewer-arrow[data-step="-1"]::before { transform: scaleX(-1); }
+
+    .viewer-arrow[data-step="-1"] { left: 8px; }
+    .viewer-arrow[data-step="1"] { right: 8px; }
+
+    .game-detail, .about-copy {
+      --project-width: min(100%, 1000px);
+    }
+
+    .game-detail {
+      text-align: center;
+    }
+
+    .game-detail .intro {
+      width: var(--project-width);
+      margin-inline: auto;
+      padding: clamp(24px, 4vh, 48px) 0 12px;
+    }
+
+    .project-role {
+      width: 100%;
+      max-width: none;
+      contain: inline-size;
+      white-space: nowrap;
+    }
+
+
+    .game-section {
+      margin-top: 32px;
+      border-top: 1px solid #aaa8a0;
+      display: grid;
+      gap: 24px;
+      min-width: 0;
+      padding-top: clamp(24px, 5vw, 56px);
+    }
+
+    .game-section header { display: grid; gap: 10px; text-wrap: balance; }
+    .game-section .contributions {
+      list-style: disc;
+      padding-left: 1.25em;
+      text-align: left;
+      text-align-last: auto;
+      margin-block: 0;
+    }
+
+
+
+    .project-description {
+      margin-block: 32px 44px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .project-description .game-copy {
+      margin-block: 0;
+      text-align-last: start;
+    }
+
+    .project-description.about-copy { margin-block: 0 }
+
+    .game-detail .section > .bar {
+      justify-content: center;
+    }
+
+    .game-detail .project-navigation {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-block: 10px;
+    }
+
+    .screenshots {
+      border-top: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .game-copy,
+    .contributions {
+      width: var(--project-width);
+      max-width: none;
+      margin-inline: auto;
+      font-size:var(--copy);
+      line-height: 1.6;
+      text-align: justify;
+      text-align-last: start;
+      hyphens: none;
+    }
+
+    .contributions {
+      padding-inline: 0;
+      list-style: none;
+      text-align: center;
+    }
+
+    .contributions li + li {
+      margin-top: 0.6rem;
+    }
+
+    .video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #000;
+    }
+
+    .game-detail .video,
+    .video-preview {
+      width: var(--project-width);
+      margin-inline: auto;
+    }
+
+    .video-preview {
+      position: relative;
+    }
+
+    .video-preview .video {
+      width: 100%;
+    }
+
+    .video-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .video-play[hidden] {
+      display: none;
+    }
+
+    .video-play span {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 75%);
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .tracks li {
+      display: block;
+    }
+
+    .details .section {
+      margin-top: 20px;
+    }
+
+    @media (max-width: 680px) {
+      header div, main {
+        width: calc(100% - 32px);
+      }
+
+      header div, nav {
+        gap: 12px;
+      }
+
+      .feature, .pair {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .landing { background:white; color:black }
+    body > header div {
+      width:max-content; max-width:calc(100% - 32px);
+      flex-direction:column; flex-wrap:nowrap; align-items:stretch;
+      gap:clamp(20px,1.6vw,30px); padding:clamp(28px,3vw,54px) 0 0
+    }
+    .project-role {
+      font-size:var(--lead); font-weight:var(--medium); line-height:1.3;
+      letter-spacing:normal; text-transform:none; white-space:nowrap
+    }
+    #site-title { line-height:0 }
+    .home-subtitle { display:none }
+    .landing .home-subtitle {
+      display:block; contain:inline-size; margin-top:6px;
+      font-weight:var(--medium)
+    }
+    .home-subtitle svg { display:block; width:100%; height:auto; fill:currentColor }
+    .masthead {
+      display:block;
+      font-size:min(15vw,clamp(64px,5.8vw,88px)); line-height:1;
+      letter-spacing:-.025em; text-transform:none;
+      font-weight:var(--extra-bold)
+    }
+    body > header nav {
+      /* Let the name alone determine the width of the shared header. */
+      container-type:inline-size; justify-content:space-between; gap:10px 6px;
+      font-size:11px; line-height:21px; text-transform:uppercase
+    }
+    /* Keep the filter on text, away from media and mixed project cards. */
+    .masthead, .home-subtitle, nav a,
+    h1, h2, h3, p, li, .bar > a, .copy > a,
+    .triptych > a:not(:has(img)), .action, .box > span,
+    #linkedin-profile > span, .viewer-close, .video-play > span {
+      filter:grayscale(1)
+    }
+    body > header nav a {
+      white-space:nowrap;
+      --nav-size:4.35cqi;
+      font-size:clamp(11px,round(down, var(--nav-size), 1px),16px)
+    }
+    @media (min-width:421px) {
+      body > header nav:has(a:nth-child(4)) a { --nav-size:3.8cqi }
+    }
+    @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+      body > header nav a {
+        transition:transform 250ms ease-out
+      }
+      body > header nav a:hover {
+        transform:translateY(-2px)
+      }
+    }
+    @media (max-width:420px) {
+      body > header nav:has(a:nth-child(4)) { display:grid; grid-template-columns:repeat(2,auto) }
+      body > header nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+    }
+    body > header a:hover { color:black }
+    .landing :is(main,footer) a:hover { color:black; text-decoration:underline }
+    .landing :focus-visible { outline-color:black }
+    .bio {
+      width:100%; margin:clamp(32px,3.8vw,64px) auto 0;
+      text-align:justify; font-size:clamp(18px,1.9vw,32px);
+      font-weight:var(--semibold); letter-spacing:normal;
+      line-height:1.3; hyphens:none
+    }
+    .bio p { max-width:none; color:inherit; text-align:center; text-wrap:balance }
+    .bio p+p { margin-top:1em }
+    /* Narrow columns are easier to read without expanded word spacing. */
+    @media (max-width:680px) {
+      .game-copy { text-align:start; text-align-last:auto }
+    }
+    .showcase,body > footer { margin-top:clamp(48px,6vw,88px) }
+    .triptych {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:min(1.1vw,16px); align-items:end
+    }
+    body > header nav:empty { display:none }
+    body > header nav:has(a:only-child) { justify-content:center }
+    .pair:not(:has(> *)) { display:none }
+    .pair > :only-child { grid-column:1/-1 }
+    @media (min-width:561px) {
+      .triptych:has(> :only-child) { grid-template-columns:1fr }
+      .triptych:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    }
+    .triptych > * {
+      width:100%; position:relative; aspect-ratio:16/9; padding:0; border:0; cursor:pointer;
+      display:grid; place-items:center; overflow:hidden; background:#eee;
+      color:black; text-align:center; font-size:var(--copy)
+    }
+    .triptych img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+
+    .box, .triptych > :has(> img), .video-preview, iframe.video, #enlarged-photo {
+      border-radius:var(--media-radius);
+      overflow:hidden;
+    }
+
+    @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+      .triptych img, :is(a,button) > .box img, .video-preview video:not([controls]) {
+        transition:transform var(--media-duration) ease-out;
+      }
+      .triptych > :hover > img,
+      :is(a,button):hover > .box img,
+      .video-preview:hover video:not([controls]) {
+        transform:scale(var(--media-zoom));
+      }
+    }
+
+    .showcase h2 {
+      margin:0 0 clamp(16px,1.6vw,24px); text-transform:uppercase;
+      line-height:1.15
+    }
+    .showcase h2::after { content:' 〉'; font-weight:var(--regular) }
+    body > footer { display:flex; justify-content:center; padding-bottom:48px }
+    body > footer a { color:black; display:grid; place-items:center; width:48px; height:48px }
+    body > footer a.with-label {
+      display:flex; align-items:center; gap:12px; width:auto;
+      font-weight:var(--semibold); text-decoration:underline;
+    }
+    body > footer:has(.with-label) { margin-top:clamp(28px,3vw,48px) }
+    @media (max-width:560px) {
+      .triptych { grid-template-columns:1fr; gap:16px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared navigation -->
+  <header>
+    <div>
+      <span id="site-title">
+        <a class="masthead" href="#home" data-text="name"></a>
+        <span class="home-subtitle">
+          <svg viewBox="0 0 400 42">
+            <text x="2" y="31" font-size="35" textLength="396" lengthAdjust="spacing" data-text="subtitle"></text>
+          </svg>
+        </span>
+      </span>
+      <nav aria-label="Main navigation">
+        <a href="#games" data-text="gamesNav"></a>
+        <a href="#photography" data-text="photography"></a>
+        <a href="#music" data-text="music"></a>
+        <a href="#about" data-text="about"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view"></main>
+  <footer><a id="linkedin-profile" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect width="24" height="24" rx="2"/><circle fill="white" cx="5.3" cy="5.4" r="2.1"/><path fill="white" d="M3.5 9h3.6v11.5H3.5zM9.3 9h3.4v1.6c.6-1.1 1.8-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3h-3.6V15c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v5.6H9.3z"/></svg></a></footer>
+
+  <!-- Shared image viewer -->
+  <dialog id="photo-viewer" aria-label="Enlarged image">
+    <canvas id="enlarged-photo" role="img"></canvas>
+    <button type="button" class="viewer-close" data-text-label="close">&times;</button>
+    <button type="button" class="viewer-arrow" data-step="-1" aria-label="Previous image"></button>
+    <button type="button" class="viewer-arrow" data-step="1" aria-label="Next image"></button>
+  </dialog>
+
+  <script src="Resources/game-content.js"></script>
+  <script>
+    for (const [weight, path] of Object.entries(window.portfolioFonts || {})) {
+      document.fonts.add(new FontFace('PortfolioFont', `url("${path}")`, { weight, display: 'swap' }));
+    }
+    const { Home: home, Games: gameText, Music: musicText, AboutAndContact: about } = window.portfolioPages;
+    const photoText = window.portfolioPhotoText;
+    document.title = [home.TITLE, home.SUBTITLE].filter(Boolean).join(' | ');
+    const text = {
+      home: home.HOME, close: home.CLOSE, name: home.TITLE, subtitle: home.SUBTITLE,
+      gamesNav: gameText.NAV,
+      cover: gameText.COVER, screenshot: gameText.SCREENSHOT, openProject: gameText.OPEN,
+      allGames: gameText.ALL, previousProject: gameText.PREVIOUS, nextProject: gameText.NEXT,
+      breakdown: gameText.BREAKDOWN, photography: photoText.TITLE,
+      music: musicText.TITLE, allTracks: musicText.ALL, player: musicText.PLAYER,
+      selectTrack: musicText.SELECT, audioPlaceholder: musicText.EMPTY, about: about.TITLE
+    };
+
+    const enabled = key => window.portfolioModules?.[key.toLowerCase()] !== false;
+    const games = (window.portfolioGameFiles || [])
+      .filter(game => enabled('games') && enabled('games/' + game.id))
+      .map(game => ({ ...game, sections: (game.sections || []).filter(part =>
+        enabled('games/' + game.id + '/' + part.id)) }));
+
+    const photos = (window.portfolioPhotos || []).filter(photo =>
+      enabled('photography') && enabled('photography/' + photo.series));
+    const photoSeries = [...new Set(photos.map(photo => photo.series).filter(Boolean))];
+
+    const allPhotos = photos.slice();
+    for (let i = allPhotos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allPhotos[i], allPhotos[j]] = [allPhotos[j], allPhotos[i]];
+    }
+
+    // EDIT MUSIC: Set src to a relative audio path when a recording is available.
+    const trackTitles = (musicText.TRACKS || '').split(/\r?\n/);
+    const tracks = [
+      { id: 'piece-a', title: trackTitles[0], src: '' },
+      { id: 'piece-b', title: trackTitles[1], src: '' },
+      { id: 'piece-c', title: trackTitles[2], src: '' }
+    ].filter(track => enabled('music') && enabled('music/' + track.id) && track.title);
+
+    const visiblePages = new Set(['home']);
+    if (games.length) visiblePages.add('games');
+    if (photos.length) visiblePages.add('photography');
+    if (tracks.length) visiblePages.add('music');
+    if (enabled('AboutAndContact')) visiblePages.add('about');
+    document.querySelectorAll('body > header nav a').forEach(link => {
+      if (!visiblePages.has(link.hash.slice(1))) link.remove();
+    });
+
+    const profile = home.LINKEDIN?.trim();
+    const linkedIn = /^https:\/\/www\.linkedin\.com\/in\/[^\s]+$/i.test(profile)
+      ? profile : 'https://www.linkedin.com/in/maxdisipio/';
+    const profileLink = document.querySelector("#linkedin-profile");
+    profileLink.href = linkedIn;
+    const contactLabel = document.createElement('span');
+    profileLink.append(contactLabel);
+
+    const view = document.querySelector('#view');
+    const viewer = document.querySelector('#photo-viewer');
+    const enlargedPhoto = document.querySelector('#enlarged-photo');
+    let viewerImages = [];
+    let imageIndex = 0;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    // Shared layout and media placeholders
+    function media(label, src = '', ratio = '16/9') {
+      return `<div class="box" style="--ratio: ${ratio}">
+        <span>${escapeHtml(label)}</span>
+        ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" hidden>` : ''}
+      </div>`;
+    }
+
+    function intro(title, subtitle = '', subtitleClass = 'eyebrow') {
+      return `<div class="intro">
+        <h1 tabindex="-1">${escapeHtml(title)}</h1>
+        ${subtitle ? `<p class="${subtitleClass}">${escapeHtml(subtitle)}</p>` : ''}
+      </div>`;
+    }
+
+    function section(title, content, url = '', link = '') {
+      return `<section class="section">
+        <div class="bar">
+          <h2>${escapeHtml(title)}</h2>
+          ${url ? `<a href="${url}">${escapeHtml(link)}</a>` : ''}
+        </div>
+        ${content}
+      </section>`;
+    }
+
+    function gameUrl(game) {
+      return '#game/' + encodeURIComponent(game.id);
+    }
+
+    // Game index and project details
+    function gameCards() {
+      if (!games.length) return '';
+      const [featured, ...others] = games;
+      return `<article class="feature">
+        <a href="${gameUrl(featured)}" aria-label="${escapeHtml(featured.title)}">
+          ${media(text.cover, featured.cover)}
+        </a>
+        <div class="copy">
+          <h3>${escapeHtml(featured.title)}</h3>
+          <p class="project-role">${escapeHtml(featured.role)}</p>
+          <p>${escapeHtml(featured.summary)}</p>
+          <a href="${gameUrl(featured)}">${escapeHtml(text.openProject)}</a>
+        </div>
+      </article>
+      <div class="pair">
+        ${others.map(game => `<a class="card" href="${gameUrl(game)}">
+          ${media(text.cover, game.cover)}
+          <h3>${escapeHtml(game.title)}</h3>
+          <p class="project-role">${escapeHtml(game.role)}</p>
+        </a>`).join('')}
+      </div>`;
+    }
+
+    function gameBody(game, nested = false) {
+      const screenshots = game.screenshots.length
+        ? game.screenshots.map(shot => `<button type="button" class="open-screenshot">
+            ${media(shot.alt || text.screenshot, shot.src)}
+          </button>`).join('')
+        : media(text.screenshot);
+      const hasYouTube = /^[A-Za-z0-9_-]{11}$/.test(game.youtubeId);
+      const video = game.video
+        ? `<div class="video-preview">
+            <video class="video" playsinline preload="none"
+              ${game.cover ? `poster="${escapeHtml(game.cover.split('/').map(encodeURIComponent).join('/'))}"` : ''}
+              aria-label="${escapeHtml(game.title)} - video">
+              <source src="${escapeHtml(game.video.split('/').map(encodeURIComponent).join('/'))}" type="video/mp4">
+            </video>
+            <button type="button" class="video-play" aria-label="Play video">
+              <span aria-hidden="true">▶</span>
+            </button>
+          </div>`
+        : hasYouTube
+        ? `<iframe class="video" title="${escapeHtml(game.title)} — video"
+            src="https://www.youtube-nocookie.com/embed/${game.youtubeId}"
+            loading="lazy" allowfullscreen></iframe>`
+        : '';
+      const breakdown = game.breakdown ? `<p class="game-copy">${escapeHtml(game.breakdown)}</p>` : '';
+      const paragraphs = game.description?.trim()
+        ? game.description.trim().split(/\r?\n\s*\r?\n/)
+        : nested ? [game.summary].filter(Boolean) : [game.summary, game.contributions?.join(' ') || game.contribution].filter(Boolean);
+      const description = paragraphs.map(paragraph =>
+        `<p class="game-copy">${escapeHtml(paragraph)}</p>`
+      ).join('');
+      const bullets = nested && game.contributions.length
+        ? `<ul class="contributions">${game.contributions.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+        : '';
+      const content = `          ${video || (game.cover && !nested ? media(text.cover, game.cover) : '')}
+          ${description || bullets ? `<div class="project-description">${description}${bullets}</div>` : ''}
+          ${game.screenshots.length ? `<div class="section pair screenshots">${screenshots}</div>` : ''}
+          ${breakdown ? section(text.breakdown, breakdown) : ''}
+`;
+      if (!nested) return content;
+      return `<section class="game-section">
+        <header>
+          <h2>${escapeHtml(game.title)}</h2>
+          ${game.role ? `<p class="eyebrow project-role">${escapeHtml(game.role)}</p>` : ''}
+        </header>
+        ${content}
+      </section>`;
+    }
+
+    function gameDetails(game) {
+      const index = games.indexOf(game);
+      const previous = games[index - 1];
+      const next = games[index + 1];
+      return `<article class="game-detail">
+        ${intro(game.title, game.role, 'eyebrow project-role')}
+        <div class="details">
+          ${gameBody(game)}
+          ${(game.sections || []).map(part => gameBody(part, true)).join('')}
+          ${games.length > 1 ? `<nav class="project-navigation" aria-label="Project navigation">
+            ${previous ? `<a href="${gameUrl(previous)}">${escapeHtml(text.previousProject)}</a>` : ''}
+            ${next ? `<a href="${gameUrl(next)}">${escapeHtml(text.nextProject)}</a>` : ''}
+          </nav>` : ''}
+        </div>
+      </article>`;
+    }
+
+    // Photography gallery and music player
+    function gallery(items) {
+      return `<div class="gallery">
+        ${items.map(photo => `<button type="button" data-photo>
+          ${media(photo.title, photo.src, '4/3')}
+
+        </button>`).join('')}
+      </div>`;
+    }
+
+    function photography() {
+      const series = photoSeries;
+      return `${series.length ? `<div class="chips">
+          <button type="button" class="action" data-series="-1" aria-pressed="true">${escapeHtml(photoText.ALL)}</button>
+          ${series.map((name, index) => `<button type="button" class="action"
+            data-series="${index}" aria-pressed="false">${escapeHtml(photoText.SERIES?.[name] || name)}</button>`).join('')}
+        </div>` : ''}
+        <div id="gallery">${gallery(allPhotos)}</div>`;
+    }
+
+    function trackList(items) {
+      return `<ul class="tracks">
+        ${items.map(track => `<li>
+          <a href="#music/${encodeURIComponent(track.id)}">${escapeHtml(track.title)}</a>
+        </li>`).join('')}
+      </ul>`;
+    }
+
+    function music(track) {
+      const player = track?.src
+        ? `<audio controls preload="none" src="${escapeHtml(track.src)}"></audio>`
+        : `<p>${escapeHtml(track ? text.audioPlaceholder : text.selectTrack)}</p>`;
+      return `${trackList(tracks)}
+        <section class="player">
+          <h2>${escapeHtml(track?.title || text.player)}</h2>
+          ${player}
+        </section>`;
+    }
+
+    // Hash navigation works when opening index.html directly.
+    function fitRoles() {
+      view.querySelectorAll('.project-role').forEach(role => {
+        role.style.fontSize = '';
+        const width = role.clientWidth;
+        if (width && role.scrollWidth > width) {
+          const size = parseFloat(getComputedStyle(role).fontSize);
+          role.style.fontSize = size * (width - 2) / role.scrollWidth + 'px';
+        }
+      });
+    }
+
+    window.addEventListener('resize', fitRoles);
+    document.fonts.addEventListener('loadingdone', fitRoles);
+
+    function homePage() {
+
+      const feature = games.find(g => g.title && home.BODY?.includes(g.title));
+      const bio = (home.BODY || '').split(/\r?\n\s*\r?\n/).filter(Boolean).map(block => {
+        const content = escapeHtml(block).replace("LinkedIn", () => `<a href="${escapeHtml(linkedIn)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
+        return '<p>' + (feature ? content.replace(escapeHtml(feature.title),
+          () => `<a href="${gameUrl(feature)}">${escapeHtml(feature.title)}</a>`) : content) + '</p>';
+      }).join('');
+      const strip = (id, label, items) => !items.length ? '' : `<section class="showcase">
+        <h2><a href="#${id}">${escapeHtml(label)}</a></h2>
+        <div class="triptych">${items.join('')}</div></section>`;
+      return `<div class="bio">${bio}</div>`
+        + strip('games', text.gamesNav, games.filter(g => g.cover).slice(0,3).map(g =>
+          `<a href="${gameUrl(g)}"><img src="${escapeHtml(g.cover)}" alt="${escapeHtml(g.title)}"></a>`))
+        + strip('photography', text.photography, allPhotos.slice(0,3).map(p =>
+          `<button type="button" data-photo><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}"></button>`))
+        + strip('music', text.music, tracks.map(t =>
+          `<a href="#music/${t.id}">${escapeHtml(t.title)}</a>`));
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function fadeUp(selector, delay, distance = 18, duration = 600) {
+      if (reducedMotion.matches || !Element.prototype.animate) return;
+      document.querySelectorAll(selector).forEach(element => {
+        // The header and footer persist across rapid page changes.
+        element.getAnimations().forEach(animation => {
+          if (animation.id === 'page-entry') animation.cancel();
+        });
+        element.animate([
+          { opacity: 0, transform: `translateY(${distance}px)` },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], {
+          id: 'page-entry', delay, duration, fill: 'backwards',
+          easing: 'cubic-bezier(.22,.68,.26,1)'
+        });
+      });
+    }
+
+    function animatePage() {
+      fadeUp('#site-title', 0);
+      fadeUp('body > header nav', 100, 15);
+      fadeUp('.bio, .feature .copy, .intro, .chips, .tracks, .about-copy', 200);
+      fadeUp('.showcase h2, .game-section > header, .details .project-description, .bar, .section > .game-copy, .player', 300);
+      fadeUp('.triptych, .feature > a, .pair, .gallery, .video-preview, iframe.video, .details > .box', 350, 68, 750);
+      fadeUp('.project-navigation, body > footer', 420, 20);
+    }
+
+    function route({ focusHeading = false } = {}) {
+      const requested = location.hash.slice(1);
+      const page = visiblePages.has(requested) || requested.includes('/') ? requested : 'home';
+      const game = games.find(item => gameUrl(item) === location.hash);
+      const track = tracks.find(item => page === 'music/' + encodeURIComponent(item.id));
+      const navPage = game ? 'games' : track ? 'music' : page;
+      const contact = page === 'about' ? about.CONTACT?.trim() : '';
+      contactLabel.textContent = contact || '';
+      contactLabel.hidden = !contact;
+      profileLink.classList.toggle('with-label', !!contact);
+      profileLink.setAttribute('aria-label', contact || 'LinkedIn');
+
+      document.querySelectorAll('body > header nav a').forEach(link => {
+        if (link.hash === '#' + navPage) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+
+      if (game) {
+        view.innerHTML = gameDetails(game);
+      } else if (page === 'games') {
+        view.innerHTML = gameCards();
+      } else if (page === 'photography') {
+        view.innerHTML = photography();
+      } else if (page === 'music' || track) {
+        view.innerHTML = music(track);
+      } else if (page === 'about') {
+        const paragraphs = (about.BODY || '').split(/\r?\n\s*\r?\n/).filter(Boolean)
+          .map(block => `<p class="game-copy">${escapeHtml(block)}</p>`).join('');
+        view.innerHTML = `<div class="project-description about-copy">${paragraphs}</div>`;
+      } else {
+        view.innerHTML = homePage();
+      }
+
+      const landing = !!view.querySelector('.bio');
+      const activeLink = document.querySelector('body > header nav a[aria-current]');
+      view.classList.toggle('section-page', !!activeLink && !game);
+      if (activeLink) view.setAttribute('aria-label', activeLink.textContent);
+      else view.removeAttribute('aria-label');
+      document.body.classList.toggle('landing', landing);
+      const siteTitle = document.querySelector('#site-title');
+      if (landing) {
+        siteTitle.setAttribute('role', 'heading');
+        siteTitle.setAttribute('aria-level', '1');
+      } else {
+        siteTitle.removeAttribute('role');
+        siteTitle.removeAttribute('aria-level');
+      }
+      fitRoles();
+      if (viewer.open) viewer.close();
+      if (focusHeading) {
+        const target = landing ? document.querySelector('.masthead') : view.querySelector('h1') || activeLink;
+        target?.focus({ preventScroll: true });
+      }
+      window.scrollTo(0, 0);
+      animatePage();
+    }
+
+    document.querySelectorAll('[data-text]').forEach(element => {
+      element.textContent = text[element.dataset.text];
+    });
+    document.querySelectorAll('[data-text-label]').forEach(element => {
+      element.setAttribute('aria-label', text[element.dataset.textLabel]);
+    });
+
+    document.addEventListener('load', event => {
+      if (event.target.matches?.('.box img')) event.target.hidden = false;
+    }, true);
+
+    // Scale once in a software canvas at the display's physical pixel density.
+    const viewerContext = enlargedPhoto.getContext('2d', { willReadFrequently: true });
+    function paintImage() {
+      const image = viewerImages[imageIndex];
+      if (!image?.naturalWidth) return;
+      const density = window.devicePixelRatio || 1;
+      const scale = Math.min(1, innerWidth / image.naturalWidth, innerHeight / image.naturalHeight);
+      const width = Math.round(image.naturalWidth * scale * density);
+      const height = Math.round(image.naturalHeight * scale * density);
+      enlargedPhoto.width = width;
+      enlargedPhoto.height = height;
+      enlargedPhoto.style.width = width / density + 'px';
+      enlargedPhoto.style.height = height / density + 'px';
+      viewerContext.imageSmoothingQuality = 'high';
+      viewerContext.drawImage(image, 0, 0, width, height);
+    }
+
+    window.addEventListener('resize', () => {
+      if (viewer.open) paintImage();
+    });
+
+    function showImage(step) {
+      imageIndex = (imageIndex + step + viewerImages.length) % viewerImages.length;
+      const image = viewerImages[imageIndex];
+      enlargedPhoto.setAttribute('aria-label', image.alt);
+      if (image.naturalWidth) paintImage();
+      else {
+        viewerContext.clearRect(0, 0, enlargedPhoto.width, enlargedPhoto.height);
+        image.addEventListener('load', paintImage, { once: true });
+      }
+    }
+
+    viewer.addEventListener('click', event => {
+      const arrow = event.target.closest('.viewer-arrow');
+      if (arrow) showImage(Number(arrow.dataset.step));
+      else if (event.target === viewer || event.target.closest('.viewer-close')) viewer.close();
+    });
+
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showImage(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+
+    view.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+
+      if (button.classList.contains('video-play')) {
+        const video = button.previousElementSibling;
+        video.controls = true;
+        button.hidden = true;
+        if (event.detail === 0) video.focus();
+        video.play().catch(() => {
+          video.controls = false;
+          button.hidden = false;
+          button.focus();
+        });
+        return;
+      }
+
+      if (button.matches('.open-screenshot, [data-photo]')) {
+        const fromHome = button.hasAttribute('data-photo') && !button.closest('#gallery');
+        const src = button.querySelector('img').src;
+        if (fromHome) {
+          history.pushState(null, '', '#photography');
+          route();
+        }
+        const group = fromHome ? view.querySelector('#gallery') : button.closest('.screenshots, .gallery');
+        viewerImages = [...group.querySelectorAll('.open-screenshot img, [data-photo] img')];
+        imageIndex = fromHome ? viewerImages.findIndex(img => img.src === src) : viewerImages.indexOf(button.querySelector('img'));
+        if (imageIndex < 0) return;
+        viewer.querySelectorAll('.viewer-arrow').forEach(arrow => {
+          arrow.hidden = viewerImages.length < 2;
+        });
+        showImage(0);
+        viewer.showModal();
+        return;
+      }
+
+      if (button.dataset.series !== undefined) {
+        const series = photoSeries;
+        const selected = series[Number(button.dataset.series)];
+        view.querySelectorAll('[data-series]').forEach(item => {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+        document.querySelector('#gallery').innerHTML = gallery(
+          selected === undefined ? allPhotos : photos.filter(photo => photo.series === selected)
+        );
+        fadeUp('#gallery .gallery', 0, 68, 750);
+      }
+    });
+
+    window.addEventListener('hashchange', () => route({ focusHeading: true }));
+    route();
+  </script>
+</body>
+</html>
+
+

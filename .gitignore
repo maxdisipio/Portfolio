@@ -1,0 +1,21 @@
+# Local-only folders (at any level)
+ToExclude_*/
+ToExlclude_*/
+/Resources/ContextFiles/
+
+# Working files, never publish
+*.psd
+*.psb
+*.pur
+*.fcproj
+MisNotas.txt
+/.env
+.env.*
+Thumbs.db
+.DS_Store
+
+# Local editing workflow; compiled content is published instead
+/Actualizar-Portfolio.cmd
+/Resources/*.ps1
+/Resources/CONFIG/
+/Resources/**/TEXT/
